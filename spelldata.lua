@@ -10,11 +10,11 @@ local mq = require('mq')
 -- Combat abilities
 local strike = { 'assault x', 'mayhem', 'shadowstrike', 'blitzstrike', 'fellstrike', 'barrage', 'incursion', 'onslaught', 'battery' }
 local stun = { 'ambush xi', 'bamboozle', 'ambuscade', 'bushwhack', 'lie in wait', 'surprise attack', 'beset', 'accost', 'assail', 'ambush' }
-local puncture = { 'invidious puncture', 'disorienting puncture', 'vindictive puncture', 'vexatious puncture', 'disassociative puncture' }
+local puncture = { 'disassociative puncture vi', 'invidious puncture', 'disorienting puncture', 'vindictive puncture', 'vexatious puncture', 'disassociative puncture' }
 local blade = { 'holdout blade Vii', 'veiled blade', 'obfuscated blade', 'cloaked blade', 'secret blade', 'hidden blade', 'holdout blade' }
 local distract = { 'misdirection ix', 'trickery', 'beguile', 'cozen', 'diversion', 'disorientation', 'deceit', 'delusion', 'misdirection' }
 local vision = { 'thief\'s sight', 'thief\'s vision', 'thief\'s eyes' }
-local progressive = { 'reciprocal weapons', 'ecliptic weapons', 'composite weapons', 'dissident weapons', 'dichotomic weapons' }
+local progressive = { 'diametric weapons', 'reciprocal weapons', 'ecliptic weapons', 'composite weapons', 'dissident weapons', 'dichotomic weapons' }
 local dagger = { "Queseris' Dagger" }
 
 -- Debuffs
@@ -27,7 +27,7 @@ local cut = { 'bleed x', 'carve', 'lance', 'slash', 'slice', 'hack', 'gash', 'la
 
 -- Rotating discs, named by the reuse timer they share
 local timerthree = { 'executioner discipline', 'eradicator\'s discipline', 'assassin discipline' }
-local timerfour = { 'Twisted Chance Discipline' }
+local timerfour = { 'Twisted Chance Discipline II', 'Twisted Chance Discipline' }
 local timerfive = { 'weapon covenant', 'weapon bond', 'weapon affiliation' }
 local timersix = { 'Frenzied Stabbing Discipline' }
 local timerfourteen = { 'reckless edge discipline', 'ragged edge discipline', 'razor\'s edge discipline' }
@@ -40,7 +40,7 @@ local toxicblade = { 'toxic blade viii', 'venomous blade', 'netherbian blade', '
 -- Other
 local calm = { 'breather', 'rest', 'reprieve', 'respite' }
 local hiatus = { 'hiatus v', 'convalesce', "night's calming", 'relax', 'hiatus' }
-local reflex = { 'practiced reflexes', 'conditioned reflexes' }
+local reflex = { 'conditioned reflexes iii', 'practiced reflexes', 'conditioned reflexes' }
 local nimble = { 'Nimble Discipline' }
 
 -- AAs (by ID)
