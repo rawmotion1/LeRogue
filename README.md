@@ -1,5 +1,5 @@
 **[LeRogue.lua](https://www.redguides.com/community/resources/lerogue-lua.2676/ "LeRogue.lua")**\
-Automate your EverQuest rogue and maximize your DPS. Now works for lvls 85 - 120.
+Automate your EverQuest rogue and maximize your DPS. Now works for lvls 85 - 130.
 
 **Who's it for:**\
 For people who actively play a (85+) rogue and want to maximize their DPS potential without clicking dozens of buttons and remembering what each one does.
