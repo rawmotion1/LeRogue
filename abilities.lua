@@ -57,12 +57,17 @@ function abilities.canAct()
 		and not me.Casting()
 end
 
--- Meleeing an NPC that's in range and at least the minimum level
+-- Meleeing an NPC that's in range and at least the minimum level.
+-- Melee range grows with the mob's size: big raid bosses (Shar`Drahn, The Colossus of
+-- Skylance) can be hit from well beyond 18 units. MaxRangeTo is the game's own "how far
+-- away can you hit it"; it's never allowed below 18, so normal mobs work as before.
+local MIN_MELEE_RANGE = 18
 function abilities.engaged()
 	local distance = mq.TLO.Target.Distance() or 0
+	local reach = math.max(MIN_MELEE_RANGE, mq.TLO.Target.MaxRangeTo() or 0)
 	return abilities.canAct()
 		and mq.TLO.Target.ID() ~= 0
-		and distance < 18
+		and distance < reach
 		and distance > 0
 		and (mq.TLO.Target.Level() or 0) >= config.settings.minlevel
 		and mq.TLO.Target.Type() == 'NPC'
