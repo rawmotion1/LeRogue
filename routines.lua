@@ -13,7 +13,17 @@ local other = spells.other
 
 local routines = {}
 
-local GLYPH_AA = 5304   -- power glyph, used at the end of a burn when "Use glyphs" is on
+-- Power glyph, used at the end of a burn when "Use glyphs" is on. Each rank only works up to a
+-- certain level (V: below 130), and a glyph is used up, so you buy it again in the AA window.
+-- LeRogue uses the newest rank you have, looked up by name at each burn.
+local GLYPHS = {
+	'Mythic Glyph of Ultimate Power VI',
+	'Mythic Glyph of Ultimate Power V',
+	'Mythic Glyph of Ultimate Power IV',
+	'Mythic Glyph of Ultimate Power III',
+	'Mythic Glyph of Ultimate Power II',
+	'Mythic Glyph of Ultimate Power I',
+}
 local LEGS_SLOT = 18
 local legs = mq.TLO.Me.Inventory(LEGS_SLOT).ID()                      -- legs that summon poison
 local poison = mq.TLO.Me.Inventory(LEGS_SLOT).Clicky.Spell.Base(1)()  -- item ID of that poison
@@ -47,6 +57,31 @@ function routines.fight()
 	return fighting
 end
 
+-- The newest power glyph you have bought, or nil
+local function bestGlyph()
+	for _, name in ipairs(GLYPHS) do
+		local id = mq.TLO.Me.AltAbility(name).ID()
+		if id then return id end
+	end
+	return nil
+end
+
+-- The game refuses a glyph that's too low for your level; say so instead of failing silently
+mq.event('glyphLevel', '#*#You must be below level #1# to use the ability #2#!#*#', function(_, level, ability)
+	if ability:find('Glyph') then
+		print('\at[LeRogue] \ay'..ability..' only works below level '..level..'. Buy a newer glyph in the AA window.')
+	end
+end)
+
+local function useGlyph()
+	local glyph = bestGlyph()
+	if glyph then
+		use(glyph, 'burn')
+	else
+		print('\at[LeRogue] \ay"Use glyphs" is on, but you have no Mythic Glyph of Ultimate Power. Buy one in the AA window.')
+	end
+end
+
 -- Big burn on the current target (/lr burn or the "Burn now" button)
 function routines.burn()
 	if not abilities.engaged() then
@@ -55,7 +90,7 @@ function routines.burn()
 	end
 	print('\at[LeRogue] \arBUURRRRNNNNN!!!')
 	if useList(spells.myBurn, 'burn') and useList(config.burnClickies, 'click') and config.isOn('glyph') then
-		use(GLYPH_AA, 'burn')
+		useGlyph()
 	end
 end
 
